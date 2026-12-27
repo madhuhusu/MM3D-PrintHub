@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Your Order - MM3D PrintHub</title>
+
+    <link rel="stylesheet" href="track-order.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MM3D PrintHub</h1>
+        <p>Track Your 3D Printing Order</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Track Your Order</h2>
+
+        <p>Enter your Order ID to check your order status.</p>
+
+        <div class="search-box">
+
+            <input
+                type="number"
+                id="orderId"
+                placeholder="Enter Order ID"
+                min="1"
+                required
+            >
+
+            <button onclick="trackOrder()">Track Order</button>
+
+        </div>
+
+        <div id="message"></div>
+
+        <div id="orderDetails" class="order-card" hidden>
+
+            <h3>Order Details</h3>
+
+            <p>
+                <strong>Order ID:</strong>
+                <span id="displayId"></span>
+            </p>
+
+            <p>
+                <strong>Product:</strong>
+                <span id="productName"></span>
+            </p>
+
+            <p>
+                <strong>Quantity:</strong>
+                <span id="quantity"></span>
+            </p>
+
+            <p>
+                <strong>Total Amount:</strong>
+                ₹<span id="amount"></span>
+            </p>
+
+            <p>
+                <strong>Order Status:</strong>
+                <span id="status"></span>
+            </p>
+
+            <p>
+                <strong>Payment Status:</strong>
+                <span id="paymentStatus"></span>
+            </p>
+
+        </div>
+
+        <a href="index.html">Back to Home</a>
+
+    </main>
+
+    <script src="track-order.js"></script>
+
+</body>
+
+</html>

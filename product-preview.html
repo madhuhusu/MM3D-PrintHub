@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Upload 3D Model - MM3D PrintHub</title>
+
+    <link rel="stylesheet" href="product-preview.css">
+
+    <script type="module"
+        src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+    </script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>MM3D PrintHub</h2>
+        <a href="index.html">Home</a>
+    </nav>
+
+    <section class="container">
+
+        <h1>Upload Your File</h1>
+        <p>Select your image or 3D model file.</p>
+
+        <div class="product-card">
+
+            <div class="viewer">
+
+                <model-viewer
+                    id="modelViewer"
+                    alt="Your 3D Model"
+                    camera-controls
+                    auto-rotate
+                    shadow-intensity="1">
+                </model-viewer>
+
+                <p id="previewMessage">
+                    Your file preview will appear here.
+                </p>
+
+            </div>
+
+            <div class="product-info">
+
+                <h2>Select Your File</h2>
+
+                <input
+                    type="file"
+                    id="modelFile"
+                    accept=".glb,.gltf,.webp,.jpg,.jpeg,.png">
+
+                <p id="fileName">No file selected.</p>
+
+                <button type="button" onclick="uploadFile()">
+                    Upload File
+                </button>
+
+                <p id="message"></p>
+
+                <hr>
+
+                <h2>3D Printing Price Calculator</h2>
+
+                <label>Select Material:</label>
+
+                <select id="material">
+                    <option value="5">PLA - ₹5 / gram</option>
+                    <option value="7">ABS - ₹7 / gram</option>
+                    <option value="10">Resin - ₹10 / gram</option>
+                </select>
+
+                <br><br>
+
+                <label>Enter Model Weight (grams):</label>
+
+                <input
+                    type="number"
+                    id="weight"
+                    placeholder="Enter weight"
+                    min="1">
+
+                <br><br>
+
+                <h3>Total Price:</h3>
+
+                <h2 id="totalPrice">₹0</h2>
+
+                <button type="button" onclick="calculatePrice()">
+                    Calculate Price
+                </button>
+
+            </div>
+
+        </div>
+
+        <a href="index.html" class="back-link">
+            Back to Home
+        </a>
+
+    </section>
+
+    <script src="product-preview.js"></script>
+
+</body>
+</html>

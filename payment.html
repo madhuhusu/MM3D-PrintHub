@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment - MM3D PrintHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #222;
+        }
+
+        .navbar {
+            background: #0f172a;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0001;
+            text-align: center;
+        }
+
+        h1 {
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        .amount {
+            font-size: 32px;
+            color: #2563eb;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .success {
+            background: #16a34a;
+        }
+
+        .failed {
+            background: #dc2626;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+        }
+
+        .note {
+            margin-top: 15px;
+            color: #64748b;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>MM3D PrintHub</h2>
+    </nav>
+
+    <div class="container">
+
+        <h1>Demo Payment</h1>
+
+        <p>Order ID:</p>
+        <h3 id="orderId">Not available</h3>
+
+        <p style="margin-top:20px;">Total Amount</p>
+
+        <div class="amount" id="amount">₹0</div>
+
+        <p>Select a demo payment option.</p>
+
+        <button id="successButton" class="success"
+            onclick="makePayment('Success')">
+            Simulate Successful Payment
+        </button>
+
+        <button id="failedButton" class="failed"
+            onclick="makePayment('Failed')">
+            Simulate Failed Payment
+        </button>
+
+        <p id="result"></p>
+
+        <p class="note">
+            This is a demo only. No real money will be charged.
+        </p>
+
+        <a href="index.html" class="back">Back to Home</a>
+
+    </div>
+
+    <script>
+
+        const params = new URLSearchParams(window.location.search);
+
+        const orderId = params.get("orderId");
+        const amount = params.get("amount");
+
+        const result = document.getElementById("result");
+
+        const successButton = document.getElementById("successButton");
+        const failedButton = document.getElementById("failedButton");
+
+        document.getElementById("orderId").textContent =
+            orderId || "Not available";
+
+        document.getElementById("amount").textContent =
+            amount && Number(amount) > 0
+                ? "₹" + Number(amount).toFixed(2)
+                : "₹0";
+
+        async function makePayment(status) {
+
+            if (!orderId || !amount || !Number.isFinite(Number(amount)) || Number(amount) <= 0) {
+                result.style.color = "red";
+                result.textContent = "Order details are missing.";
+                return;
+            }
+
+            successButton.disabled = true;
+            failedButton.disabled = true;
+
+            result.style.color = "#2563eb";
+            result.textContent = "Updating demo payment status...";
+
+            try {
+
+                const response = await fetch(
+                    `http://localhost:5000/api/orders/${encodeURIComponent(orderId)}/payment`,
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            payment_status: status
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Payment status update failed.");
+                }
+
+                if (status === "Success") {
+
+                    result.style.color = "green";
+                    result.textContent =
+                        "Demo Payment Successful! Order ID: " + orderId;
+
+                } else {
+
+                    result.style.color = "red";
+                    result.textContent =
+                        "Demo Payment Failed. Order ID: " + orderId;
+
+                }
+
+            } catch (error) {
+
+                console.error("Payment Error:", error);
+
+                result.style.color = "red";
+                result.textContent = error.message;
+
+                successButton.disabled = false;
+                failedButton.disabled = false;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

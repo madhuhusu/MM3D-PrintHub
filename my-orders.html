@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders - MM3D PrintHub</title>
+
+    <link rel="stylesheet" href="my-orders.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MM3D PrintHub</h1>
+        <p>My Order History</p>
+    </header>
+
+    <main class="container">
+
+        <h2>My Orders</h2>
+
+        <p>Enter your registered phone number to view your orders.</p>
+
+        <div class="search-box">
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Enter Phone Number"
+                maxlength="10"
+            >
+
+            <button onclick="loadMyOrders()">View Orders</button>
+
+        </div>
+
+        <p id="message"></p>
+
+        <div id="ordersContainer"></div>
+
+        <a href="index.html">Back to Home</a>
+
+    </main>
+
+    <script src="my-orders.js"></script>
+
+</body>
+
+</html>

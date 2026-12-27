@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MM3D PrintHub - Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MM3D PrintHub</h1>
+        <p>Admin Dashboard</p>
+    </header>
+
+    <!-- Admin Login -->
+    <section id="loginSection" class="dashboard">
+
+        <h2>Admin Login</h2>
+
+        <form id="loginForm">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter Username"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+
+    </section>
+
+
+    <!-- Admin Dashboard -->
+    <section id="dashboardSection" class="dashboard" hidden>
+
+        <h2>Welcome, Admin!</h2>
+
+        <p>Manage customer orders and update order status.</p>
+
+        <button id="logoutButton">Logout</button>
+
+
+        <!-- Statistics -->
+        <div class="stats">
+
+            <div class="card">
+                <h3>Total Orders</h3>
+                <p id="totalOrders">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending Orders</h3>
+                <p id="pendingOrders">0</p>
+            </div>
+
+        </div>
+
+
+        <!-- Customer Orders -->
+        <h2>Customer Orders</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Amount</th>
+                        <th>Order Status</th>
+                        <th>Payment Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="orderTable">
+
+                    <tr>
+                        <td colspan="7">Loading orders...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="message"></p>
+
+    </section>
+
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>
